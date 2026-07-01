@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЧебRUN 2026 — Персональная подготовка к забегу в Чебоксарах</title>
+  <meta name="description" content="Персональная подготовка к городскому марафону в Чебоксарах 2026. Тренировки с нуля, улучшение результата, подготовка к дистанции. Первая консультация бесплатно." />
+  <meta name="theme-color" content="#1A2DD4" />
+
+  <!-- Favicon (inline SVG, лаймовая беговая эмблема на синем) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A2DD4'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='900' fill='%23C8F000' text-anchor='middle'%3EЧ%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A2DD4'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='900' fill='%23C8F000' text-anchor='middle'%3EЧ%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph (превью в Telegram / WhatsApp / соцсетях) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ЧебRUN 2026" />
+  <meta property="og:title" content="Забег Чебоксары 2026 — персональная подготовка" />
+  <meta property="og:description" content="От первого шага до финишной ленты. Тренировки под ваш уровень и цель. Первая консультация бесплатно." />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:image" content="https://aeternaloner8-ux.github.io/cheb-run-2026/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://aeternaloner8-ux.github.io/cheb-run-2026/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Забег Чебоксары 2026 — персональная подготовка" />
+  <meta name="twitter:description" content="От первого шага до финишной ленты. Первая консультация бесплатно." />
+  <meta name="twitter:image" content="https://aeternaloner8-ux.github.io/cheb-run-2026/og-cover.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#1A2DD4',
+            'brand-dark': '#1424A8',
+            lime: '#C8F000',
+            ink: '#111111',
+            surface: '#F4F4F4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            '4xl': '2rem',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .title-tight { letter-spacing: -0.03em; line-height: 0.92; }
+    .blob { border-radius: 9999px; filter: blur(0.5px); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .6s ease-out, transform .6s ease-out; }
+    .fade-up.in { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body class="bg-white text-ink antialiased">
+
+  <!-- ============ BLOCK 1: HERO ============ -->
+  <header class="relative overflow-hidden bg-brand">
+    <!-- decorative blobs -->
+    <div class="blob absolute -top-24 -right-24 h-96 w-96 bg-lime/85 pointer-events-none"></div>
+    <div class="blob absolute -bottom-16 left-16 h-44 w-44 bg-lime/40 pointer-events-none"></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
+      <!-- NAV -->
+      <nav class="flex items-center justify-between py-6">
+        <a href="#" class="text-2xl font-black tracking-tight text-white">ЧЕБ<span class="text-lime">RUN</span></a>
+        <div class="hidden items-center gap-8 md:flex">
+          <a href="#practice" class="text-sm font-medium text-white/65 transition hover:text-white">О практике</a>
+          <a href="#pricing" class="text-sm font-medium text-white/65 transition hover:text-white">Стоимость</a>
+          <a href="#docs" class="text-sm font-medium text-white/65 transition hover:text-white">Тренер</a>
+          <a href="#form" class="rounded-full bg-white px-6 py-2.5 text-sm font-extrabold text-brand transition hover:bg-lime">Записаться</a>
+        </div>
+        <button id="burger" class="flex flex-col gap-1.5 md:hidden" aria-label="Меню">
+          <span class="h-0.5 w-6 rounded bg-white/70"></span>
+          <span class="h-0.5 w-6 rounded bg-white/70"></span>
+          <span class="h-0.5 w-4 rounded bg-white/70"></span>
+        </button>
+      </nav>
+
+      <!-- HERO BODY -->
+      <div class="grid items-center gap-10 pb-20 pt-8 lg:grid-cols-[1fr_400px] lg:pt-12">
+        <div>
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-lime"></span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-lime">Сезон 2026 открыт</span>
+          </div>
+
+          <h1 class="title-tight text-6xl font-black uppercase text-white sm:text-7xl lg:text-[5.5rem]">
+            Забег<br />Чебо-<span class="block text-lime">ксары</span>
+          </h1>
+
+          <p class="mt-6 max-w-md text-lg leading-relaxed text-white/60">
+            Персональная подготовка к городскому марафону. От первого шага до финишной ленты — рядом с тобой.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#form" class="rounded-full bg-lime px-9 py-4 text-[15px] font-black text-brand transition hover:brightness-105">Записаться →</a>
+            <a href="#pricing" class="rounded-full border-2 border-white/35 px-7 py-3.5 text-sm font-bold text-white transition hover:border-white">Программы и цены</a>
+          </div>
+
+          <div class="mt-10 flex items-center gap-8">
+            <div>
+              <div class="text-3xl font-black text-white">120<span class="text-lime">+</span></div>
+              <div class="mt-1 text-[11px] uppercase tracking-wide text-white/40">Участников</div>
+            </div>
+            <div class="h-10 w-px bg-white/15"></div>
+            <div>
+              <div class="text-3xl font-black text-white">94<span class="text-lime">%</span></div>
+              <div class="mt-1 text-[11px] uppercase tracking-wide text-white/40">Финишируют</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo (положи файл landing/coach.jpg — покажется автоматически; иначе плейсхолдер) -->
+        <div class="relative hidden h-[440px] w-full overflow-hidden rounded-4xl border-2 border-dashed border-white/20 bg-white/[0.06] lg:flex lg:flex-col lg:items-center lg:justify-center">
+          <img src="coach.jpg" alt="Тренер по бегу — ЧебRUN" class="absolute inset-0 z-[1] h-full w-full object-cover" onerror="this.remove()" />
+          <div class="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
+            <svg class="h-7 w-7 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <div class="text-sm font-semibold text-white/35">Фото тренера</div>
+          <div class="text-[11px] text-white/20">положите файл coach.jpg</div>
+
+          <div class="absolute inset-x-5 bottom-5 z-[2] flex items-center justify-between rounded-2xl border border-lime/30 bg-lime/15 px-5 py-4 backdrop-blur-sm">
+            <div>
+              <div class="text-xs text-white/50">Дата забега</div>
+              <div class="text-lg font-black text-lime">15 сентября 2026</div>
+            </div>
+            <span class="whitespace-nowrap rounded-full bg-lime px-4 py-1.5 text-[11px] font-extrabold text-brand">Чебоксары</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ BLOCK 2: О ПРАКТИКЕ ============ -->
+  <section id="practice" class="relative overflow-hidden bg-surface py-20 lg:py-24">
+    <div class="blob absolute right-16 top-24 h-56 w-56 bg-lime/25 pointer-events-none"></div>
+    <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
+      <p class="text-[11px] font-extrabold uppercase tracking-widest text-brand">Направление практики</p>
+      <h2 class="mt-3 text-4xl font-black tracking-tight text-ink lg:text-[2.6rem]">Как строится подготовка</h2>
+      <p class="mt-3 max-w-xl text-base leading-relaxed text-gray-600">
+        Программа адаптируется под ваш уровень, расписание и цель — от 5 км до полного марафона.
+      </p>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <!-- card 1 -->
+        <article class="fade-up rounded-3xl border border-gray-200 bg-white p-7">
+          <div class="mb-5 flex h-13 w-13 items-center justify-center rounded-xl bg-brand/10 p-3">
+            <svg class="h-6 w-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l3 3m0 0l-6 6m6-6l-8 8-4-1 1-4 8-8 3 3z"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-ink">Бег с нуля</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-500">Структурированный план для новичков без опыта. 12–16 недель подготовки.</p>
+          <span class="mt-6 inline-block rounded-full bg-brand/10 px-4 py-1.5 text-[11px] font-extrabold text-brand">12–16 недель</span>
+        </article>
+
+        <!-- card 2 (featured) -->
+        <article class="fade-up rounded-3xl bg-brand p-7 text-white">
+          <div class="mb-5 flex h-13 w-13 items-center justify-center rounded-xl bg-white/15 p-3">
+            <svg class="h-6 w-6 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold">Улучшение результата</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/75">Скорость и выносливость для опытных бегунов с конкретной целью по времени.</p>
+          <span class="mt-6 inline-block rounded-full bg-white/15 px-4 py-1.5 text-[11px] font-extrabold text-lime">Популярный</span>
+        </article>
+
+        <!-- card 3 -->
+        <article class="fade-up rounded-3xl bg-lime p-7 text-ink">
+          <div class="mb-5 flex h-13 w-13 items-center justify-center rounded-xl bg-white/50 p-3">
+            <svg class="h-6 w-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold">Подготовка к забегу</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-700">Фокус на дистанции и дате старта Чебоксарского забега 2026.</p>
+          <span class="mt-6 inline-block rounded-full bg-ink px-4 py-1.5 text-[11px] font-extrabold text-lime">15 сент 2026</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 4: СТОИМОСТЬ ============ -->
+  <section id="pricing" class="relative overflow-hidden bg-brand py-20 lg:py-24">
+    <div class="blob absolute -right-16 bottom-10 h-64 w-64 bg-lime/15 pointer-events-none"></div>
+    <div class="blob absolute -left-20 -top-20 h-52 w-52 bg-lime/10 pointer-events-none"></div>
+    <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
+      <p class="text-[11px] font-extrabold uppercase tracking-widest text-lime">Стоимость участия</p>
+      <h2 class="mt-3 text-4xl font-black tracking-tight text-white lg:text-[2.6rem]">Выберите формат</h2>
+      <p class="mt-3 max-w-xl text-base leading-relaxed text-white/50">Три пакета под разные цели и уровень поддержки.</p>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <!-- plan 1 -->
+        <div class="fade-up rounded-3xl border border-white/15 p-7">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-white/45">Старт</p>
+          <h3 class="mt-1 text-xl font-black text-white">Базовый</h3>
+          <div class="mt-2 text-5xl font-black text-white">6 900<span class="text-xl font-normal"> ₽</span></div>
+          <p class="mt-1 text-xs text-white/45">за полный курс</p>
+          <ul class="mt-6 space-y-3 text-sm text-white/65">
+            <li class="flex gap-2"><span class="text-lime">✓</span> Готовый план (PDF)</li>
+            <li class="flex gap-2"><span class="text-lime">✓</span> Чат с коучем 2×/нед</li>
+            <li class="flex gap-2"><span class="text-lime">✓</span> Стартовый разбор уровня</li>
+          </ul>
+          <a href="#form" class="mt-7 block rounded-full border-2 border-white/25 py-3 text-center text-sm font-extrabold text-white transition hover:border-white">Выбрать</a>
+        </div>
+
+        <!-- plan 2 (featured) -->
+        <div class="fade-up rounded-3xl bg-white p-7 shadow-2xl shadow-black/20">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-brand/60">Популярный</p>
+          <h3 class="mt-1 text-xl font-black text-ink">Стандарт</h3>
+          <div class="mt-2 text-5xl font-black text-ink">14 900<span class="text-xl font-normal"> ₽</span></div>
+          <p class="mt-1 text-xs text-gray-500">за полный курс</p>
+          <ul class="mt-6 space-y-3 text-sm text-gray-700">
+            <li class="flex gap-2"><span class="text-brand">✓</span> Индивидуальный план</li>
+            <li class="flex gap-2"><span class="text-brand">✓</span> Еженедельный разбор</li>
+            <li class="flex gap-2"><span class="text-brand">✓</span> Видео-консультации ×4</li>
+            <li class="flex gap-2"><span class="text-brand">✓</span> Поддержка в день старта</li>
+          </ul>
+          <a href="#form" class="mt-7 block rounded-full bg-brand py-3 text-center text-sm font-extrabold text-white transition hover:bg-brand-dark">Выбрать</a>
+        </div>
+
+        <!-- plan 3 -->
+        <div class="fade-up rounded-3xl border border-white/15 p-7">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-white/45">Максимум</p>
+          <h3 class="mt-1 text-xl font-black text-white">Премиум</h3>
+          <div class="mt-2 text-5xl font-black text-white">24 900<span class="text-xl font-normal"> ₽</span></div>
+          <p class="mt-1 text-xs text-white/45">за полный курс</p>
+          <ul class="mt-6 space-y-3 text-sm text-white/65">
+            <li class="flex gap-2"><span class="text-lime">✓</span> Сопровождение 1-на-1</li>
+            <li class="flex gap-2"><span class="text-lime">✓</span> Питание и восстановление</li>
+            <li class="flex gap-2"><span class="text-lime">✓</span> Разбор техники бега</li>
+            <li class="flex gap-2"><span class="text-lime">✓</span> Поддержка на забеге</li>
+          </ul>
+          <a href="#form" class="mt-7 block rounded-full border-2 border-white/25 py-3 text-center text-sm font-extrabold text-white transition hover:border-white">Выбрать</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 5: ДОКУМЕНТЫ ============ -->
+  <section id="docs" class="relative overflow-hidden bg-surface py-20 lg:py-24">
+    <div class="blob absolute -right-10 -top-10 h-52 w-52 bg-lime/25 pointer-events-none"></div>
+    <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
+      <p class="text-[11px] font-extrabold uppercase tracking-widest text-brand">Образование и документы</p>
+      <h2 class="mt-3 text-4xl font-black tracking-tight text-ink lg:text-[2.6rem]">Квалификация тренера</h2>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-gray-600">Работаю с бегунами с 2019 года. Подтверждённые сертификаты и лицензии.</p>
+
+      <div class="mt-12 grid gap-8 lg:grid-cols-[minmax(0,440px)_1fr]">
+        <!-- coach card -->
+        <div class="relative overflow-hidden rounded-4xl bg-brand p-8">
+          <div class="blob absolute -right-10 bottom-0 h-40 w-40 bg-lime/25 pointer-events-none"></div>
+          <div class="relative z-10">
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/15 text-2xl font-black text-white">А</span>
+            <h3 class="mt-4 text-xl font-black text-white">Алексей Карпов</h3>
+            <p class="mt-1 text-xs font-extrabold text-lime">Сертифицированный беговой тренер</p>
+            <p class="mt-4 text-sm leading-relaxed text-white/65">5 лет подготовки спортсменов. Личное время марафона — 3:42. Работаю с биомеханикой и психологией бегуна.</p>
+            <div class="mt-6 flex gap-8">
+              <div><div class="text-xl font-black text-lime">120+</div><div class="text-[10px] text-white/40">Учеников</div></div>
+              <div><div class="text-xl font-black text-lime">8</div><div class="text-[10px] text-white/40">Марафонов</div></div>
+              <div><div class="text-xl font-black text-lime">5 лет</div><div class="text-[10px] text-white/40">Опыта</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- certs -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.42A12 12 0 0112 21a12 12 0 01-6.16-10.42L12 14z"/></svg>
+            </span>
+            <div class="flex-1">
+              <div class="text-sm font-bold text-ink">IAAF — Уровень 2</div>
+              <div class="text-xs text-gray-500">Международная ассоциация лёгкой атлетики · 2021</div>
+            </div>
+            <span class="whitespace-nowrap rounded-full bg-green-50 px-3 py-1 text-[11px] font-extrabold text-green-600">✓ Проверено</span>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </span>
+            <div class="flex-1">
+              <div class="text-sm font-bold text-ink">RunningCoach Pro Cert</div>
+              <div class="text-xs text-gray-500">Беговая академия · 2020</div>
+            </div>
+            <span class="whitespace-nowrap rounded-full bg-green-50 px-3 py-1 text-[11px] font-extrabold text-green-600">✓ Проверено</span>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </span>
+            <div class="flex-1">
+              <div class="text-sm font-bold text-ink">Спортивная физиология</div>
+              <div class="text-xs text-gray-500">РГУФК, Москва · 2019</div>
+            </div>
+            <span class="whitespace-nowrap rounded-full bg-green-50 px-3 py-1 text-[11px] font-extrabold text-green-600">✓ Проверено</span>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
+            </span>
+            <div class="flex-1">
+              <div class="text-sm font-bold text-ink">Тренер ФЛА РФ</div>
+              <div class="text-xs text-gray-500">Федерация лёгкой атлетики · 2022</div>
+            </div>
+            <span class="whitespace-nowrap rounded-full bg-green-50 px-3 py-1 text-[11px] font-extrabold text-green-600">✓ Проверено</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 6: ФОРМА ============ -->
+  <section id="form" class="bg-white py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-6 lg:px-12">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,440px)_1fr]">
+        <div>
+          <p class="text-[11px] font-extrabold uppercase tracking-widest text-brand">Записаться</p>
+          <h2 class="mt-3 text-4xl font-black tracking-tight text-ink lg:text-[2.6rem]">Опишите свою <span class="text-brand">ситуацию</span></h2>
+          <p class="mt-4 max-w-md text-base leading-relaxed text-gray-600">Расскажите о себе — отвечу в течение 24 часов и предложу подходящий формат.</p>
+
+          <ul class="mt-8 space-y-4">
+            <li class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand/10 text-brand"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></span>
+              <span class="text-sm text-gray-700">Подберу программу под ваш уровень</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand/10 text-brand"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg></span>
+              <span class="text-sm text-gray-700">Отвечаю лично — без автоответчиков</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand/10 text-brand"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></span>
+              <span class="text-sm text-gray-700">Первая консультация бесплатно</span>
+            </li>
+          </ul>
+        </div>
+
+        <form id="lead-form" class="grid gap-5" novalidate>
+          <div class="grid gap-5 sm:grid-cols-[1fr_180px]">
+            <div>
+              <label for="name" class="mb-2 block text-[11px] font-extrabold uppercase tracking-wide text-gray-500">Имя <span class="text-brand">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Ваше имя" class="w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-brand" />
+            </div>
+            <div>
+              <label for="age" class="mb-2 block text-[11px] font-extrabold uppercase tracking-wide text-gray-500">Возраст</label>
+              <input id="age" name="age" type="number" inputmode="numeric" placeholder="Лет" class="w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-brand" />
+            </div>
+          </div>
+          <div>
+            <label for="contact" class="mb-2 block text-[11px] font-extrabold uppercase tracking-wide text-gray-500">Телефон / Telegram <span class="text-brand">*</span></label>
+            <input id="contact" name="contact" type="text" autocomplete="tel" required placeholder="+7 900 000-00-00 или @username" class="w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-brand" />
+          </div>
+          <div>
+            <label for="distance" class="mb-2 block text-[11px] font-extrabold uppercase tracking-wide text-gray-500">Целевая дистанция</label>
+            <input id="distance" name="distance" type="text" placeholder="5 км / 10 км / полумарафон" class="w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-brand" />
+          </div>
+          <div>
+            <label for="situation" class="mb-2 block text-[11px] font-extrabold uppercase tracking-wide text-gray-500">Ваша ситуация</label>
+            <textarea id="situation" name="situation" rows="4" placeholder="Расскажите об опыте, целях и чего хотите достичь..." class="w-full resize-none rounded-xl border-2 border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-brand"></textarea>
+          </div>
+          <button id="lead-submit" type="submit" class="rounded-xl bg-brand py-4 text-[15px] font-black text-white transition hover:bg-brand-dark disabled:opacity-60">Отправить заявку →</button>
+          <p id="lead-status" role="status" aria-live="polite" class="text-center text-[11px] text-gray-400">Данные не передаю третьим лицам.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 7: КОНТАКТЫ ============ -->
+  <section id="contact" class="relative overflow-hidden bg-lime py-20 lg:py-24">
+    <div class="blob absolute -left-20 -top-20 h-64 w-64 bg-brand/10 pointer-events-none"></div>
+    <div class="blob absolute -right-10 bottom-10 h-52 w-52 bg-brand/[0.08] pointer-events-none"></div>
+    <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
+      <p class="text-[11px] font-extrabold uppercase tracking-widest text-black/50">Быстрый контакт</p>
+      <h2 class="mt-3 max-w-3xl text-5xl font-black tracking-tight text-ink lg:text-[3.25rem]" style="letter-spacing:-0.04em">Напишите мне прямо сейчас</h2>
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-black/55">Отвечаю быстро. Расскажите о вашей цели — предложу подходящий формат.</p>
+
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href="https://wa.me/79000000000" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-full bg-[#25D366] px-9 py-4 text-base font-extrabold text-white transition hover:brightness-105">
+          <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://t.me/username" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-full bg-[#2AABEE] px-9 py-4 text-base font-extrabold text-white transition hover:brightness-105">
+          <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Telegram
+        </a>
+      </div>
+
+      <div class="mt-9 max-w-xs border-t border-black/15 pt-6">
+        <p class="text-sm font-semibold text-black/40">или позвоните</p>
+        <a href="tel:+79000000000" class="mt-1 block text-2xl font-black text-ink">+7 (900) 000-00-00</a>
+        <p class="text-sm text-black/50">Пн–Пт, 9:00–20:00</p>
+      </div>
+
+      <div class="mt-10 grid max-w-2xl grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-white/60 p-4"><div class="text-xl font-black text-ink">24ч</div><div class="mt-0.5 text-[11px] text-black/50">Время ответа</div></div>
+        <div class="rounded-2xl bg-white/60 p-4"><div class="text-xl font-black text-ink">Бесплатно</div><div class="mt-0.5 text-[11px] text-black/50">Первая консультация</div></div>
+        <div class="rounded-2xl bg-white/60 p-4"><div class="text-xl font-black text-ink">Лично</div><div class="mt-0.5 text-[11px] text-black/50">Без ботов</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 8: FOOTER ============ -->
+  <footer class="bg-ink py-14 text-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-12">
+      <div class="grid gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div>
+          <div class="text-2xl font-black">ЧЕБ<span class="text-lime">RUN</span></div>
+          <p class="mt-3 max-w-[240px] text-sm leading-relaxed text-white/30">Персональная подготовка к городскому забегу в Чебоксарах. Сезон 2026.</p>
+          <div class="mt-4 inline-block rounded-xl border border-lime/25 bg-lime/10 px-4 py-3">
+            <div class="text-xs text-white/40">15 сентября 2026</div>
+            <div class="text-sm font-extrabold text-lime">Чебоксарский марафон</div>
+          </div>
+        </div>
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-white/40">Навигация</div>
+          <ul class="mt-4 space-y-3 text-sm text-white/35">
+            <li><a href="#practice" class="transition hover:text-white/80">О практике</a></li>
+            <li><a href="#pricing" class="transition hover:text-white/80">Стоимость</a></li>
+            <li><a href="#docs" class="transition hover:text-white/80">Тренер</a></li>
+            <li><a href="#form" class="transition hover:text-white/80">Записаться</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-white/40">Контакты</div>
+          <ul class="mt-4 space-y-3 text-sm text-white/35">
+            <li><a href="https://wa.me/79000000000" class="transition hover:text-white/80">WhatsApp</a></li>
+            <li><a href="https://t.me/username" class="transition hover:text-white/80">Telegram</a></li>
+            <li><a href="tel:+79000000000" class="transition hover:text-white/80">+7 (900) 000-00-00</a></li>
+            <li><a href="mailto:coach@chebrun.ru" class="transition hover:text-white/80">coach@chebrun.ru</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-white/40">Документы</div>
+          <ul class="mt-4 space-y-3 text-sm text-white/35">
+            <li><a href="#" class="transition hover:text-white/80">Конфиденциальность</a></li>
+            <li><a href="#" class="transition hover:text-white/80">Договор-оферта</a></li>
+            <li><a href="#" class="transition hover:text-white/80">Реквизиты</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
+        <p class="text-xs text-white/20">© 2026 ЧебRUN. Все права защищены.</p>
+        <div class="flex gap-2">
+          <a href="#" class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.07] text-white/60 transition hover:bg-white/15" aria-label="WhatsApp"><svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg></a>
+          <a href="#" class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.07] text-white/60 transition hover:bg-white/15" aria-label="Telegram"><svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+
+    // === КОНТАКТЫ (замени на реальные перед публикацией) ===
+    // WHATSAPP_PHONE — номер в международном формате, только цифры (без + и пробелов).
+    const WHATSAPP_PHONE = '79000000000';
+
+    // Lead form submit → открывает WhatsApp с заполненной заявкой (статичный хостинг, без сервера)
+    const form = document.getElementById('lead-form');
+    const status = document.getElementById('lead-status');
+    const submitBtn = document.getElementById('lead-submit');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = (n) => form[n].value.trim();
+      const name = v('name'), contact = v('contact');
+      if (!name || !contact) {
+        status.textContent = 'Заполните имя и контакт';
+        status.className = 'text-center text-[11px] font-semibold text-red-500';
+        (name ? form.contact : form.name).focus();
+        return;
+      }
+      const lines = [
+        '🏃 Заявка с сайта ЧебRUN',
+        `Имя: ${name}`,
+        v('age') && `Возраст: ${v('age')}`,
+        `Контакт: ${contact}`,
+        v('distance') && `Дистанция: ${v('distance')}`,
+        v('situation') && `Ситуация: ${v('situation')}`,
+      ].filter(Boolean);
+      const url = 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener');
+      submitBtn.textContent = 'Открываем WhatsApp ✓';
+      status.textContent = 'Осталось нажать «Отправить» в WhatsApp. Свяжусь в течение 24 часов.';
+      status.className = 'text-center text-[11px] font-semibold text-green-600';
+    });
+  </script>
+</body>
+</html>
